@@ -1,0 +1,5 @@
+package com.fleet.user.entity;
+
+public class User {
+
+}

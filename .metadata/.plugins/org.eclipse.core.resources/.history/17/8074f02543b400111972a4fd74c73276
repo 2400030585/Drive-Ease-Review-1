@@ -1,0 +1,5 @@
+package com.fleet.vehicle.controller;
+
+public class VehicleController {
+
+}
