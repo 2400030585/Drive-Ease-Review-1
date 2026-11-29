@@ -7,6 +7,10 @@ public class VehicleResponse {
     private String model;
     private String category;
     private String status;
+    private Double dailyRate;
+    private Double mileage;
+    private Integer fuelLevel;
+    private String location;
 
     public Long getId() {
         return id;
@@ -46,5 +50,37 @@ public class VehicleResponse {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Double getDailyRate() {
+        return dailyRate;
+    }
+
+    public void setDailyRate(Double dailyRate) {
+        this.dailyRate = dailyRate;
+    }
+
+    public Double getMileage() {
+        return mileage;
+    }
+
+    public void setMileage(Double mileage) {
+        this.mileage = mileage;
+    }
+
+    public Integer getFuelLevel() {
+        return fuelLevel;
+    }
+
+    public void setFuelLevel(Integer fuelLevel) {
+        this.fuelLevel = fuelLevel;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
     }
 }

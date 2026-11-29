@@ -22,6 +22,16 @@ public class Booking {
 
     private String status;
 
+    private Double totalCost;
+
+    private String pickupLocation;
+
+    private String returnLocation;
+
+    private LocalDate returnedDate;
+
+    private LocalDate createdAt;
+
     public Booking() {
     }
 
@@ -32,6 +42,21 @@ public class Booking {
         this.startDate = startDate;
         this.endDate = endDate;
         this.status = status;
+    }
+
+    public Booking(Long id, Long userId, Long vehicleId, LocalDate startDate, LocalDate endDate, String status,
+                   Double totalCost, String pickupLocation, String returnLocation, LocalDate returnedDate, LocalDate createdAt) {
+        this.id = id;
+        this.userId = userId;
+        this.vehicleId = vehicleId;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.status = status;
+        this.totalCost = totalCost;
+        this.pickupLocation = pickupLocation;
+        this.returnLocation = returnLocation;
+        this.returnedDate = returnedDate;
+        this.createdAt = createdAt;
     }
 
     public Long getId() {
@@ -80,5 +105,45 @@ public class Booking {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Double getTotalCost() {
+        return totalCost;
+    }
+
+    public void setTotalCost(Double totalCost) {
+        this.totalCost = totalCost;
+    }
+
+    public String getPickupLocation() {
+        return pickupLocation;
+    }
+
+    public void setPickupLocation(String pickupLocation) {
+        this.pickupLocation = pickupLocation;
+    }
+
+    public String getReturnLocation() {
+        return returnLocation;
+    }
+
+    public void setReturnLocation(String returnLocation) {
+        this.returnLocation = returnLocation;
+    }
+
+    public LocalDate getReturnedDate() {
+        return returnedDate;
+    }
+
+    public void setReturnedDate(LocalDate returnedDate) {
+        this.returnedDate = returnedDate;
+    }
+
+    public LocalDate getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDate createdAt) {
+        this.createdAt = createdAt;
     }
 }

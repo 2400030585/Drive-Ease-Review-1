@@ -28,4 +28,50 @@ public class JwtUtil {
                 .signWith(KEY)
                 .compact();
     }
+
+    public static io.jsonwebtoken.Claims extractAllClaims(String token) {
+        return Jwts.parser()
+                .verifyWith(KEY)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    public static String extractUsername(String token) {
+        return extractAllClaims(token).getSubject();
+    }
+
+    public static String extractRole(String token) {
+        return extractAllClaims(token).get("role", String.class);
+    }
+
+    public static Date getExpirationDate(String token) {
+        return extractAllClaims(token).getExpiration();
+    }
+
+    public static boolean isTokenExpired(String token) {
+        try {
+            return extractAllClaims(token).getExpiration().before(new Date());
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    public static boolean validateToken(String token, String username) {
+        try {
+            String extractedUsername = extractUsername(token);
+            return (extractedUsername.equalsIgnoreCase(username) && !isTokenExpired(token));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static boolean validateToken(String token) {
+        try {
+            extractAllClaims(token);
+            return !isTokenExpired(token);
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

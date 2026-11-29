@@ -18,6 +18,10 @@ public class User {
 
     private String role;
 
+    private String fullName;
+
+    private String email;
+
     public User() {
     }
 
@@ -26,6 +30,15 @@ public class User {
         this.username = username;
         this.password = password;
         this.role = role;
+    }
+
+    public User(Long id, String username, String password, String role, String fullName, String email) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.role = role;
+        this.fullName = fullName;
+        this.email = email;
     }
 
     public Long getId() {
@@ -58,5 +71,21 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }

@@ -18,9 +18,39 @@ public interface BookingRepository
             Long vehicleId,
             String status);
 
+    List<Booking> findByStatus(String status);
+
+    List<Booking> findByUserIdAndStatus(Long userId, String status);
+
     boolean existsByVehicleIdAndStatusAndStartDateLessThanEqualAndEndDateGreaterThanEqual(
             Long vehicleId,
             String status,
             LocalDate endDate,
             LocalDate startDate);
+
+    @org.springframework.data.jpa.repository.Query(
+        "SELECT CASE WHEN COUNT(b) > 0 THEN true ELSE false END FROM Booking b " +
+        "WHERE b.vehicleId = :vehicleId " +
+        "AND b.status IN ('CONFIRMED', 'ACTIVE') " +
+        "AND b.startDate <= :endDate " +
+        "AND b.endDate >= :startDate"
+    )
+    boolean hasOverlappingBooking(
+            @org.springframework.data.repository.query.Param("vehicleId") Long vehicleId,
+            @org.springframework.data.repository.query.Param("startDate") LocalDate startDate,
+            @org.springframework.data.repository.query.Param("endDate") LocalDate endDate);
+
+    @org.springframework.data.jpa.repository.Query(
+        "SELECT CASE WHEN COUNT(b) > 0 THEN true ELSE false END FROM Booking b " +
+        "WHERE b.vehicleId = :vehicleId " +
+        "AND b.id <> :bookingId " +
+        "AND b.status IN ('CONFIRMED', 'ACTIVE') " +
+        "AND b.startDate <= :endDate " +
+        "AND b.endDate >= :startDate"
+    )
+    boolean hasOverlappingBookingExcludingId(
+            @org.springframework.data.repository.query.Param("vehicleId") Long vehicleId,
+            @org.springframework.data.repository.query.Param("bookingId") Long bookingId,
+            @org.springframework.data.repository.query.Param("startDate") LocalDate startDate,
+            @org.springframework.data.repository.query.Param("endDate") LocalDate endDate);
 }

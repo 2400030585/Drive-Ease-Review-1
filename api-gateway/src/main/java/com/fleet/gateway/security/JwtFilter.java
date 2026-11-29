@@ -32,7 +32,10 @@ public class JwtFilter
 
     private final List<String> publicPaths = List.of(
             "/api/users/register",
-            "/api/users/login"
+            "/api/users/login",
+            "/api/users/demo",
+            "/api/vehicles/demo",
+            "/api/bookings/demo"
     );
 
     @Override

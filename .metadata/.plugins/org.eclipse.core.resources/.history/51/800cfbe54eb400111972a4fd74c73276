@@ -1,5 +1,0 @@
-package com.fleet.user.security;
-
-public class SecurityConfig {
-
-}
